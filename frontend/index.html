@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingPulse | Master Your Speed</title>
+    
+    <!-- Added Favicon -->
+    <link rel="icon" href="logo.png" type="image/png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="chart.js"></script> <!-- For Performance Graph -->
+</head>
+<body>
+    <header class="main-header">
+        <!-- Added Logo Image next to text -->
+        <div class="logo" id="nav-logo" style="display: flex; align-items: center; cursor: pointer;">
+            <img src="logo.png" alt="TypingPulse Logo" style="height: 35px; margin-right: 10px;">
+            <div>Typing<span>Pulse</span></div>
+        </div>
+        
+        <!-- NEW: Center Navigation -->
+        <nav class="center-nav">
+            <span class="nav-link" data-mode="lessons">Lessons</span>
+            <span class="nav-link" data-mode="stories">Stories</span>
+            <span class="nav-link" data-mode="quotes">Quotes</span>
+        </nav>
+
+        <div class="nav-controls">
+            <button id="sound-toggle" title="Toggle Typing Sound">🔊</button>
+            <button id="theme-toggle" title="Toggle Dark/Light Mode">🌓</button>
+            <span id="user-display" class="hidden"></span>
+            <button id="dashboard-btn" class="hidden btn-secondary">Dashboard</button>
+            <button id="auth-btn" class="btn-primary">Login</button>
+            <button id="logout-btn" class="hidden btn-danger">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HOME VIEW ================= -->
+        <div id="home-view" class="view-section active">
+            <div class="hero">
+                <h1 class="serif-title">Build speed and accuracy with guided practice</h1>
+                <p class="hero-subtitle">Lessons, stories, and free typing — with live stats, progress tracking, and visual keyboard guidance.</p>
+            </div>
+            
+            <div class="mode-grid">
+                <div class="mode-card" data-mode="lessons">
+                    <div class="icon">🎓</div>
+                    <h3 class="serif-title">Lessons</h3>
+                    <span class="open-link">Open</span>
+                </div>
+                <div class="mode-card" data-mode="stories">
+                    <div class="icon">📖</div>
+                    <h3 class="serif-title">Stories</h3>
+                    <span class="open-link">Open</span>
+                </div>
+                <div class="mode-card" data-mode="quotes">
+                    <div class="icon">💬</div>
+                    <h3 class="serif-title">Quotes</h3>
+                    <span class="open-link">Open</span>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h2 class="serif-title">What is TypingPulse?</h2>
+                    <p>TypingPulse is a free online typing practice tool designed to help you learn touch typing and improve speed and accuracy over time.</p>
+                    <br>
+                    <p>You can practice with structured lessons (key-by-key), type real stories for endurance, or use random typing for variety. Live stats and visual guidance help you learn correct finger placement.</p>
+                    <br>
+                    <p class="sub-text">New here? Start with <span class="text-link" data-mode="lessons">Lessons</span> and practice 10–15 minutes a day.</p>
+                </div>
+                <div class="info-card quick-links">
+                    <h2 class="serif-title">Quick links</h2>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PRACTICE VIEW ================= -->
+        <div id="practice-view" class="view-section hidden container">
+            <div class="test-config">
+                <div class="current-mode-badge" id="current-mode-display">Mode: Lessons</div>
+                <select id="time-select">
+                    <option value="30">30s</option>
+                    <option value="60" selected>60s</option>
+                    <option value="120">120s</option>
+                </select>
+                <label class="checkbox-container">
+                    Strict Mode
+                    <input type="checkbox" id="strict-mode">
+                </label>
+            </div>
+
+            <header class="stats-bar">
+                <div class="stat">Time: <span id="time-display">60</span>s</div>
+                <div class="stat">WPM: <span id="wpm-display">0</span></div>
+                <div class="stat">CPM: <span id="cpm-display">0</span></div>
+                <div class="stat">Acc: <span id="acc-display">100</span>%</div>
+                <div class="stat">Err: <span id="err-display">0</span></div>
+            </header>
+
+            <div class="typing-section" id="typing-section">
+                <div id="text-display" class="text-display"></div>
+                <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            </div>
+
+            <!-- Virtual Keyboard Addition -->
+            <div id="virtual-keyboard" class="virtual-keyboard">
+                <div class="kb-row">
+                    <div class="key" data-key="1">1</div><div class="key" data-key="2">2</div><div class="key" data-key="3">3</div><div class="key" data-key="4">4</div><div class="key" data-key="5">5</div><div class="key" data-key="6">6</div><div class="key" data-key="7">7</div><div class="key" data-key="8">8</div><div class="key" data-key="9">9</div><div class="key" data-key="0">0</div><div class="key" data-key="-">-</div><div class="key" data-key="=">=</div>
+                </div>
+                <div class="kb-row">
+                    <div class="key" data-key="q">Q</div><div class="key" data-key="w">W</div><div class="key" data-key="e">E</div><div class="key" data-key="r">R</div><div class="key" data-key="t">T</div><div class="key" data-key="y">Y</div><div class="key" data-key="u">U</div><div class="key" data-key="i">I</div><div class="key" data-key="o">O</div><div class="key" data-key="p">P</div><div class="key" data-key="[">[</div><div class="key" data-key="]">]</div><div class="key" data-key="\">|</div>
+                </div>
+                <div class="kb-row">
+                    <div class="key" data-key="a">A</div><div class="key" data-key="s">S</div><div class="key" data-key="d">D</div><div class="key" data-key="f">F</div><div class="key" data-key="g">G</div><div class="key" data-key="h">H</div><div class="key" data-key="j">J</div><div class="key" data-key="k">K</div><div class="key" data-key="l">L</div><div class="key" data-key=";">;</div><div class="key" data-key="'">'</div>
+                </div>
+                <div class="kb-row">
+                    <!-- Added Left Shift Key -->
+                    <div class="key shift-key" data-key="Shift">Shift</div>
+                    <div class="key" data-key="z">Z</div><div class="key" data-key="x">X</div><div class="key" data-key="c">C</div><div class="key" data-key="v">V</div><div class="key" data-key="b">B</div><div class="key" data-key="n">N</div><div class="key" data-key="m">M</div><div class="key" data-key=",">,</div><div class="key" data-key=".">.</div><div class="key" data-key="/">/</div>
+                    <!-- Added Right Shift Key -->
+                    <div class="key shift-key" data-key="Shift">Shift</div>
+                </div>
+                <div class="kb-row">
+                    <div class="key space-key" data-key=" ">Space</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="restart-btn" class="btn-primary">Restart Test (Tab + Enter)</button>
+            </div>
+
+        </div>
+        <!-- ================= RESULTS VIEW ================= -->
+        <div id="results-view" class="view-section hidden container">
+            <div class="results-header">
+                <h2>⏱️ Your Test Score</h2>
+            </div>
+            
+            <div class="score-container">
+                <!-- Gross Speed -->
+                <div class="score-group">
+                    <div class="score-circle cyan-border">
+                        <span class="score-main" id="res-gross-wpm">0</span>
+                        <span class="score-sub">WPM</span>
+                    </div>
+                    <div class="score-label">Typing Speed</div>
+                </div>
+
+                <!-- Math X -->
+                <div class="math-symbol">✖</div>
+
+                <!-- Accuracy -->
+                <div class="score-group">
+                    <div class="score-circle cyan-border">
+                        <span class="score-main" id="res-accuracy">100%</span>
+                        <span class="score-sub" id="res-typos">0 typos</span>
+                    </div>
+                    <div class="score-label">Accuracy</div>
+                </div>
+
+                <!-- Math = -->
+                <div class="math-symbol">🟰</div>
+
+                <!-- Net Speed -->
+                <div class="score-group">
+                    <div class="score-circle green-border">
+                        <span class="score-main" id="res-net-wpm">0</span>
+                        <span class="score-sub">WPM</span>
+                    </div>
+                    <div class="score-label">Net Speed</div>
+                </div>
+            </div>
+
+            <div class="results-action">
+                <button id="retake-btn" class="btn-pill">RETAKE TEST</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="auth-title">Login</h2>
+            <form id="auth-form">
+                <input type="text" id="auth-username" placeholder="Username (Register only)" class="hidden">
+                <input type="email" id="auth-email" placeholder="Email" required>
+                <input type="password" id="auth-password" placeholder="Password" required>
+                <p id="auth-error" class="error-text hidden"></p>
+                <button type="submit" class="btn-primary full-width">Submit</button>
+            </form>
+            <p id="toggle-auth" class="toggle-link">Need an account? Register</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Modal -->
+    <div id="dashboard-modal" class="modal hidden">
+        <div class="modal-content dashboard-content">
+            <span class="close-modal dash-close">&times;</span>
+            <h2>User Dashboard</h2>
+            <div class="dash-stats">
+                <div class="dash-card">Avg WPM: <span id="dash-avg-wpm">0</span></div>
+                <div class="dash-card">Best WPM: <span id="dash-best-wpm">0</span></div>
+                <div class="dash-card">Tests Taken: <span id="dash-total-tests">0</span></div>
+            </div>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section brand">
+                <h2>Typing<span>Pulse</span></h2>
+                <p>Master your typing speed and accuracy with real-time metrics, dynamic difficulty, and performance tracking.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Practice Test</a></li>
+                    <li><a href="#">Leaderboard</a></li>
+                    <li><a href="#">Pro Tips</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section social">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#" title="Twitter">🐦 Twitter</a>
+                    <a href="#" title="GitHub">🐙 GitHub</a>
+                    <a href="#" title="Discord">💬 Discord</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 TypingPulse. Built for speed.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
